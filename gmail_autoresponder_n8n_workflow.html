@@ -1,0 +1,145 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:32px 24px 40px;background:transparent;min-height:480px;font-family:'Space Grotesk',sans-serif}
+.title-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.badge{font-size:11px;font-weight:600;letter-spacing:.06em;padding:3px 10px;border-radius:20px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);text-transform:uppercase}
+h2{font-size:20px;font-weight:700;color:var(--color-text-primary);letter-spacing:-.02em}
+.sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:32px;margin-top:4px}
+
+.flow{display:flex;align-items:flex-start;justify-content:center;gap:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}
+
+.node-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.node{width:140px;border-radius:14px;padding:18px 14px 16px;text-align:center;border:1.5px solid transparent;cursor:pointer;transition:transform .18s;position:relative;overflow:hidden}
+.node:hover{transform:translateY(-3px)}
+.node-icon{font-size:28px;margin-bottom:9px;display:block}
+.node-name{font-size:12px;font-weight:700;letter-spacing:.01em;margin-bottom:4px;line-height:1.3}
+.node-desc{font-size:10.5px;opacity:.72;line-height:1.45}
+.node-label{font-size:10.5px;font-weight:600;color:var(--color-text-secondary);text-align:center;max-width:150px;letter-spacing:.04em;text-transform:uppercase}
+
+.n1{background:#FEF1F0;border-color:#E04B3A !important;color:#7a1a10}
+.n2{background:#FDF3E8;border-color:#E9922F !important;color:#7a3e00}
+.n3{background:#F0F3FE;border-color:#4A72E8 !important;color:#1a3080}
+@media(prefers-color-scheme:dark){
+  .n1{background:#2e0e0a;border-color:#E04B3A !important;color:#f5a49b}
+  .n2{background:#2e1a04;border-color:#E9922F !important;color:#f5c88a}
+  .n3{background:#0c1a40;border-color:#4A72E8 !important;color:#9ab0fa}
+}
+
+.anim-ring{position:absolute;inset:-1px;border-radius:14px;border:2px solid transparent;pointer-events:none}
+.n1 .anim-ring{animation:r1 3.6s ease-in-out infinite}
+.n2 .anim-ring{animation:r2 3.6s ease-in-out infinite 1.2s}
+.n3 .anim-ring{animation:r3 3.6s ease-in-out infinite 2.4s}
+@keyframes r1{0%,100%{border-color:transparent}35%,65%{border-color:#E04B3A;box-shadow:0 0 10px #E04B3A35}}
+@keyframes r2{0%,100%{border-color:transparent}35%,65%{border-color:#E9922F;box-shadow:0 0 10px #E9922F35}}
+@keyframes r3{0%,100%{border-color:transparent}35%,65%{border-color:#4A72E8;box-shadow:0 0 10px #4A72E835}}
+
+.arrow-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:56px;flex-shrink:0;padding-top:14px}
+.arrow-track{position:relative;width:40px;height:3px;border-radius:2px;background:var(--color-border-tertiary);overflow:hidden}
+.arrow-dot{position:absolute;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;left:-12px;animation:flow 2s linear infinite}
+.d1 .arrow-dot{background:#E04B3A;animation-delay:0s}
+.d2 .arrow-dot{background:#E9922F;animation-delay:.9s}
+@keyframes flow{0%{left:-12px;opacity:0}8%{opacity:1}90%{opacity:1}100%{left:42px;opacity:0}}
+.arrow-tag{font-size:9.5px;font-weight:700;text-align:center;padding:2px 8px;border-radius:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.t1{background:#fddbd7;color:#7a1a10}
+.t2{background:#fde8d0;color:#7a3e00}
+@media(prefers-color-scheme:dark){.t1{background:#2e0e0a;color:#f5a49b}.t2{background:#2e1a04;color:#f5c88a}}
+
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#E04B3A;animation:pulse 1.2s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+.live-row{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--color-text-secondary);margin-bottom:28px;letter-spacing:.04em;text-transform:uppercase}
+
+.footer{margin-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:600;padding:4px 11px;border-radius:20px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);background:var(--color-background-secondary)}
+.built-tag{font-size:11px;color:var(--color-text-tertiary);font-weight:500}
+
+.detail-strip{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.detail-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:10px 14px;flex:1;min-width:120px}
+.detail-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-tertiary);margin-bottom:4px}
+.detail-val{font-size:13px;font-weight:600;color:var(--color-text-primary)}
+</style>
+
+<div class="wrap">
+  <div class="title-row">
+    <span class="badge">n8n workflow</span>
+  </div>
+  <h2>Gmail Auto-Responder</h2>
+  <p class="sub">New email in → AI drafts reply → Reply sent. Fully automatic.</p>
+
+  <div class="live-row">
+    <div class="pulse-dot"></div>
+    Polls inbox every minute
+  </div>
+
+  <div class="detail-strip">
+    <div class="detail-card">
+      <div class="detail-label">Poll Rate</div>
+      <div class="detail-val">Every minute</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-label">AI Model</div>
+      <div class="detail-val">GPT-4o Mini</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-label">Timezone</div>
+      <div class="detail-val">IST (Kolkata)</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-label">Temperature</div>
+      <div class="detail-val">0.7</div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="node-wrap">
+      <div class="node n1">
+        <div class="anim-ring"></div>
+        <span class="node-icon">📬</span>
+        <div class="node-name">Gmail Trigger</div>
+        <div class="node-desc">Detects new incoming emails</div>
+      </div>
+      <span class="node-label">Trigger</span>
+    </div>
+
+    <div class="arrow-col">
+      <div class="arrow-track d1"><div class="arrow-dot"></div></div>
+      <span class="arrow-tag t1">email data</span>
+    </div>
+
+    <div class="node-wrap">
+      <div class="node n2">
+        <div class="anim-ring"></div>
+        <span class="node-icon">🧠</span>
+        <div class="node-name">GPT-4o Mini</div>
+        <div class="node-desc">Writes a professional reply</div>
+      </div>
+      <span class="node-label">AI Model</span>
+    </div>
+
+    <div class="arrow-col">
+      <div class="arrow-track d2"><div class="arrow-dot"></div></div>
+      <span class="arrow-tag t2">reply draft</span>
+    </div>
+
+    <div class="node-wrap">
+      <div class="node n3">
+        <div class="anim-ring"></div>
+        <span class="node-icon">✉️</span>
+        <div class="node-name">Reply to Message</div>
+        <div class="node-desc">Sends reply in Gmail thread</div>
+      </div>
+      <span class="node-label">Output</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="pill-row">
+      <span class="pill">⚡ n8n</span>
+      <span class="pill">🤖 OpenAI</span>
+      <span class="pill">📧 Gmail OAuth2</span>
+    </div>
+    <span class="built-tag">Zero Inbox Anxiety · Always On</span>
+  </div>
+</div>

@@ -1,0 +1,137 @@
+{
+  "name": "Gmail auto-reponder",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -608,
+        -112
+      ],
+      "id": "4d8ab17e-2629-4237-a121-4174fc464e91",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "RS55S7TBhtnXIVSr",
+          "name": "Vignesh Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "Write a reply mail for the below:\n\nSubject:  {{ $json.Subject }}\nFrom: {{ $json.From }}\nContent: {{ $json.snippet }}"
+            },
+            {
+              "role": "system",
+              "content": "\nYou are email writing helpful assistant.!\n\nOnly write body message and no subject.\n\nDraft a email in a very good format:\nGreeting message and then new line <message> and then footer.\n\nAdd this footer in all the mail:\n\nBest Regrads,\nVignesh - n8n Ai Automation!"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        -352,
+        -160
+      ],
+      "id": "431df8e9-e593-44dd-af31-bfde98bb7cdd",
+      "name": "Message a model",
+      "alwaysOutputData": false,
+      "retryOnFail": false,
+      "executeOnce": false,
+      "credentials": {
+        "openAiApi": {
+          "id": "6lBzo07NcIfhlhQS",
+          "name": "Vignesh OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "message": "={{ $json.output[0].content[0].text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        16,
+        -144
+      ],
+      "id": "040600f3-169d-41c3-b348-6e32517dc7a6",
+      "name": "Reply to a message",
+      "webhookId": "f8e50f8f-92bd-49bb-8808-ee1113bf71c4",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "RS55S7TBhtnXIVSr",
+          "name": "Vignesh Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "f5a78182-9b10-495d-aec7-940f8fdc728a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3da9e7b7c00bc107b834f1ca17f26178c277b594475d1e4a72654387ff1a5986"
+  },
+  "id": "6RMH25JN3pW42ZDQ",
+  "tags": []
+}
